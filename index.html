@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meri Mohabbat ❤️</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ff5f8f,#ff9a9e);
+  font-family:'Poppins',sans-serif;
+  overflow:hidden;
+  color:white;
+}
+
+.container{
+  text-align:center;
+  padding:25px;
+  animation:fadeIn 2s ease;
+  z-index:2;
+}
+
+h1{
+  font-size:2.4rem;
+  animation:pulse 1.5s infinite;
+}
+
+p{
+  font-size:1.15rem;
+  margin-top:15px;
+  line-height:1.6;
+}
+
+.buttons{
+  margin-top:25px;
+}
+
+button{
+  padding:12px 26px;
+  margin:10px;
+  border:none;
+  border-radius:30px;
+  font-size:1.1rem;
+  cursor:pointer;
+  box-shadow:0 8px 20px rgba(0,0,0,0.25);
+}
+
+.yes{ background:#fff; color:#ff3f7f; }
+.no{ background:#ff3f7f; color:white; }
+
+.result{
+  margin-top:25px;
+  font-size:1.3rem;
+  animation:fadeIn 1.5s ease;
+}
+
+.heart{
+  position:absolute;
+  bottom:-20px;
+  font-size:22px;
+  animation:floatUp 6s linear infinite;
+  z-index:1;
+}
+
+.confetti{
+  position:absolute;
+  top:-10px;
+  width:8px;
+  height:14px;
+  animation:confettiFall linear infinite;
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(0);opacity:1;}
+  100%{transform:translateY(-120vh);opacity:0;}
+}
+
+@keyframes confettiFall{
+  0%{transform:translateY(0) rotate(0deg);}
+  100%{transform:translateY(110vh) rotate(360deg);}
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(30px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+@keyframes pulse{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.12);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>I Love You Bacchhiii ❤️</h1>
+  <p>
+    जब से तुम मेरी ज़िंदगी में आई हो,<br>
+    हर पल ख़ूबसूरत हो गया है 🌸<br><br>
+    क्या तुम मेरी ज़िंदगी का<br>
+    हिस्सा बनोगी? 💍
+  </p>
+
+  <div class="buttons" id="buttons">
+    <button class="yes" onclick="answerYes()">हाँ ❤️</button>
+    <button class="no" onclick="answerNo()">नहीं 💔</button>
+  </div>
+
+  <div id="result" class="result"></div>
+</div>
+
+<audio id="song" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/10/30/audio_4f2e8a6f33.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const song = document.getElementById("song");
+const result = document.getElementById("result");
+const buttons = document.getElementById("buttons");
+
+/* Restore saved answer */
+const saved = localStorage.getItem("loveAnswer");
+if(saved){
+  showResult(saved);
+}
+
+/* YES */
+function answerYes(){
+  localStorage.setItem("loveAnswer","yes");
+  song.play();
+  showResult("yes");
+  startConfetti();
+}
+
+/* NO */
+function answerNo(){
+  localStorage.setItem("loveAnswer","no");
+  song.play();
+  showResult("no");
+}
+
+function showResult(ans){
+  buttons.style.display="none";
+  if(ans==="yes"){
+    result.innerHTML="💖 उसने हाँ कह दिया…<br>ये मेरी ज़िंदगी का सबसे ख़ूबसूरत पल है 💍";
+  }else{
+    result.innerHTML="💔 तुम्हारी ख़ुशी मेरी दुआ है…<br>मैं हमेशा तुम्हारा सम्मान करूँगा 🌸";
+  }
+}
+
+/* Floating hearts */
+function createHeart(){
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="💗";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.animationDuration=(3+Math.random()*3)+"s";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,300);
+
+/* Confetti effect */
+function startConfetti(){
+  for(let i=0;i<120;i++){
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+    c.style.animationDuration=(2+Math.random()*3)+"s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),5000);
+  }
+}
+</script>
+
+</body>
+</html>
